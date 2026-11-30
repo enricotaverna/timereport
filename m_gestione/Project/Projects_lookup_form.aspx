@@ -137,7 +137,7 @@
                                     </div>
 
                                     <!-- *** CANALE ***  -->
-                                    <div class="input nobottomborder">
+                                    <div class="input nobottomborder" style="display: none;">
                                         <div class="inputtext">Canale:</div>
                                         <asp:DropDownList ID="DDLCanale" runat="server" DataSourceID="canale"
                                             DataTextField="Name" DataValueField="Channels_Id" AppendDataBoundItems="True"
@@ -148,7 +148,7 @@
                                     </div>
 
                                     <!-- *** SOCIETA ***  -->
-                                    <div class="input nobottomborder">
+                                    <div class="input nobottomborder" style="display: none;">
                                         <div class="inputtext">Società:</div>
                                         <asp:DropDownList ID="DropDownList2" runat="server" DataSourceID="societa"
                                             DataTextField="Name" DataValueField="Company_id" AppendDataBoundItems="True"
@@ -549,7 +549,7 @@
                                     </div>
 
                                     <!-- *** CANALE ***  -->
-                                    <div class="input nobottomborder">
+                                    <div class="input nobottomborder" style="display: none;">
                                         <div class="inputtext">Canale:</div>
                                         <asp:DropDownList ID="DDLCanale" runat="server" DataSourceID="canale"
                                             DataTextField="Name" DataValueField="Channels_Id" AppendDataBoundItems="True"
@@ -560,7 +560,7 @@
                                     </div>
 
                                     <!-- *** SOCIETA ***  -->
-                                    <div class="input nobottomborder">
+                                    <div class="input nobottomborder" style="display: none;">
                                         <div class="inputtext">Società:</div>
                                         <asp:DropDownList ID="DropDownList14" runat="server" DataSourceID="societa"
                                             DataTextField="Name" DataValueField="Company_id" AppendDataBoundItems="True"
@@ -849,7 +849,7 @@
 
 
                                     <!-- *** CANALE ***  -->
-                                    <div class="input nobottomborder">
+                                    <div class="input nobottomborder" style="display: none;">
                                         <div class="inputtext">Canale:</div>
                                         <asp:DropDownList ID="DDLCanale" runat="server" DataSourceID="canale"
                                             DataTextField="Name" DataValueField="Channels_Id" AppendDataBoundItems="True"
@@ -859,7 +859,7 @@
                                     </div>
 
                                     <!-- *** SOCIETA ***  -->
-                                    <div class="input nobottomborder">
+                                    <div class="input nobottomborder" style="display: none;">
                                         <div class="inputtext">Società:</div>
 
                                         <asp:DropDownList ID="DropDownList2" runat="server" DataSourceID="societa"
