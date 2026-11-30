@@ -118,7 +118,7 @@
 
                                     <!-- *** CODICE MANAGER ***  -->
                                     <div class="input nobottomborder">
-                                        <div class="inputtext">Manager:</div>
+                                        <div class="inputtext">Project Manager:</div>
                                         <asp:DropDownList ID="DDLManager" runat="server"
                                             AppendDataBoundItems="True"
                                             data-parsley-errors-container="#valMsg" data-parsley-required="true">
@@ -127,7 +127,7 @@
                                     </div>
 
                                     <!-- *** CODICE ACCOUNT ***  -->
-                                    <div class="input nobottomborder">
+                                    <div class="input nobottomborder" >
                                         <div class="inputtext">Delivery Owner:</div>
                                         <asp:DropDownList ID="DDLAccountManager" runat="server"
                                             AppendDataBoundItems="True"
@@ -530,7 +530,7 @@
 
                                     <!-- *** CODICE MANAGER ***  -->
                                     <div class="input nobottomborder">
-                                        <div class="inputtext">Manager:</div>
+                                        <div class="inputtext">Project Manager:</div>
                                         <asp:DropDownList ID="DDLManager" runat="server"
                                             AppendDataBoundItems="True"
                                             data-parsley-errors-container="#valMsg" data-parsley-required="true">
@@ -539,7 +539,7 @@
                                     </div>
 
                                     <!-- *** CODICE ACCOUNT ***  -->
-                                    <div class="input nobottomborder">
+                                    <div class="input nobottomborder" >
                                         <div class="inputtext">Delivery Owner:</div>
                                         <asp:DropDownList ID="DDLAccountManager" runat="server"
                                             AppendDataBoundItems="True"
@@ -825,7 +825,7 @@
 
                                     <!-- *** CODICE MANAGER ***  -->
                                     <div class="input nobottomborder">
-                                        <div class="inputtext">Manager:</div>
+                                        <div class="inputtext">Project Manager:</div>
 
                                         <asp:DropDownList ID="DDLManager" runat="server"
                                             AppendDataBoundItems="True" Enabled="False">
@@ -835,7 +835,7 @@
                                     </div>
 
                                     <!-- *** CODICE ACCOUNT ***  -->
-                                    <div class="input nobottomborder">
+                                    <div class="input nobottomborder" >
                                         <div class="inputtext">Delivery Owner:</div>
 
                                         <asp:DropDownList ID="DDLAccountManager" runat="server"
