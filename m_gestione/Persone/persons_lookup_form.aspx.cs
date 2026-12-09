@@ -25,24 +25,36 @@ public partial class persons_lookup_form : System.Web.UI.Page
                 FVPersone.DefaultMode = FormViewMode.Edit;
             }
 
-            // Populate DDLEmployeeNumber
+            // In Insert mode il FormView non fa DataBound (non c'è record da caricare),
+            // quindi la DDL deve essere popolata qui. In Edit mode ci pensa FVPersone_DataBound
+            // dopo che FVPersone.DataItem è disponibile (altrimenti SelectedValue va perso).
             PopulateDDLEmployeeNumber();
-
         }
+    }
+
+    // In Edit mode scatta dopo che il FormView ha caricato il record dal DB,
+    // così FVPersone.DataItem è disponibile e SelectedValue viene impostato
+    // correttamente nel ViewState. Senza questo, al postback di Update il valore
+    // si perde perché il controllo è disabled e il browser non lo invia.
+    protected void FVPersone_DataBound(object sender, EventArgs e)
+    {
+        PopulateDDLEmployeeNumber();
     }
 
     private void PopulateDDLEmployeeNumber()
     {
         DropDownList ddlEmployeeNumber = (DropDownList)FVPersone.FindControl("DDLEmployeeNumber");
+        if (ddlEmployeeNumber == null) return;
+
+        // Ricostruisce la lista da zero (il metodo può essere richiamato ad ogni DataBound)
+        ddlEmployeeNumber.Items.Clear();
+        ddlEmployeeNumber.Items.Add(new ListItem("Non rilevante", ""));
 
         foreach (DataRow drRow in CurrentSession.dtPersonale.Rows)
         {
             ListItem liItem = new ListItem(drRow["EmployeeNumber"].ToString() + " " + drRow["Consulente"].ToString(), drRow["EmployeeNumber"].ToString());
             ddlEmployeeNumber.Items.Add(liItem);
         }
-        ddlEmployeeNumber.DataTextField = "Consulente"; // Adjust this to the correct column name
-        ddlEmployeeNumber.DataValueField = ""; // Adjust this to the correct column name
-        ddlEmployeeNumber.DataBind();
 
         // Set the default value if in edit mode
         if (FVPersone.CurrentMode == FormViewMode.Edit)
@@ -50,10 +62,12 @@ public partial class persons_lookup_form : System.Web.UI.Page
             object employeeNumber = DataBinder.Eval(FVPersone.DataItem, "EmployeeNumber");
             if (employeeNumber != null)
             {
-                ddlEmployeeNumber.SelectedValue = employeeNumber.ToString().Trim();
+                string en = employeeNumber.ToString().Trim();
+                ListItem match = ddlEmployeeNumber.Items.FindByValue(en);
+                if (match != null)
+                    ddlEmployeeNumber.SelectedValue = en;
             }
         }
-
     }
 
     protected void FVPersone_ModeChanging(object sender, FormViewModeEventArgs e)

@@ -50,7 +50,7 @@
                     <asp:HiddenField ID="FVMode" runat="server" />
                     <asp:FormView ID="FVPersone" runat="server" DataSourceID="DSPersone" DataKeyNames="Persons_id"
                         DefaultMode="Insert" CssClass="StandardForm" OnModeChanging="FVPersone_ModeChanging" ClientIDMode="Static"
-                        OnItemInserted="FVPersone_ItemInserted" OnItemUpdated="FVPersone_ItemUpdated" Width="100%">
+                        OnItemInserted="FVPersone_ItemInserted" OnItemUpdated="FVPersone_ItemUpdated" OnDataBound="FVPersone_DataBound" Width="100%">
 
                         <EditItemTemplate>
 
