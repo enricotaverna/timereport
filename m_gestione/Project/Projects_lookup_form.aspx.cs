@@ -307,6 +307,10 @@ public partial class m_gestione_Project_Projects_lookup_form : System.Web.UI.Pag
         e.Command.Parameters["@CreationDate"].Value = DateTime.Now;
         e.Command.Parameters["@CanEditRisconto"].Value = CurrentSession.CanEditRisconto;
         e.Command.Parameters["@CanEditCalcoloRicavi"].Value = CurrentSession.CanEditCalcoloRicavi;
+
+        // Canale e Società non sono più esposti in UI (campi nascosti): forziamo i default
+        e.Command.Parameters["@Channels_Id"].Value = 1;
+        e.Command.Parameters["@Company_id"].Value = 1;
     }
 
     protected void DSprojects_Update(object sender, SqlDataSourceCommandEventArgs e)

@@ -136,13 +136,12 @@
                                         </asp:DropDownList>
                                     </div>
 
-                                    <!-- *** CANALE ***  -->
+                                    <!-- *** CANALE (nascosto, default impostato lato server in DSprojects_Insert) ***  -->
                                     <div class="input nobottomborder" style="display: none;">
                                         <div class="inputtext">Canale:</div>
                                         <asp:DropDownList ID="DDLCanale" runat="server" DataSourceID="canale"
                                             DataTextField="Name" DataValueField="Channels_Id" AppendDataBoundItems="True"
-                                            SelectedValue='<%# Bind("Channels_Id") %>'
-                                            data-parsley-errors-container="#valMsg" data-parsley-required="true">
+                                            SelectedValue='<%# Bind("Channels_Id") %>'>
                                             <asp:ListItem Value="" Text="Selezionare un valore" />
                                         </asp:DropDownList>
                                     </div>
@@ -548,13 +547,12 @@
                                         </asp:DropDownList>
                                     </div>
 
-                                    <!-- *** CANALE ***  -->
+                                    <!-- *** CANALE (nascosto, default impostato lato server in DSprojects_Insert) ***  -->
                                     <div class="input nobottomborder" style="display: none;">
                                         <div class="inputtext">Canale:</div>
                                         <asp:DropDownList ID="DDLCanale" runat="server" DataSourceID="canale"
                                             DataTextField="Name" DataValueField="Channels_Id" AppendDataBoundItems="True"
-                                            SelectedValue='<%# Bind("Channels_Id") %>'
-                                            data-parsley-errors-container="#valMsg" data-parsley-required="true">
+                                            SelectedValue='<%# Bind("Channels_Id") %>'>
                                             <asp:ListItem Value="" Text="Selezionare un valore" />
                                         </asp:DropDownList>
                                     </div>
@@ -1778,10 +1776,10 @@
     });
 
     // Definizione delle costanti ID come STRINGHE, come avevi inteso, ma con la corretta sintassi ASP.NET
-    const TBRevenueBudgetId = '<%= FVProgetto.FindControl("TBRevenueBudget").ClientID %>';
-    const SpeseBudgetTextBoxId = '<%= FVProgetto.FindControl("SpeseBudgetTextBox").ClientID %>';
-    const TBMargineId = '<%= FVProgetto.FindControl("TBMargine").ClientID %>';
-    const RESALE_TEXT = 'Resale'; // Costante mancante definita
+    const TBRevenueBudgetId = '<%= FVProgetto.FindControl("TBRevenueBudget").ClientID %>';
+    const SpeseBudgetTextBoxId = '<%= FVProgetto.FindControl("SpeseBudgetTextBox").ClientID %>';
+    const TBMargineId = '<%= FVProgetto.FindControl("TBMargine").ClientID %>';
+    const RESALE_TEXT = 'Resale'; // Costante mancante definita
 
     console.log(TBRevenueBudgetId);
     console.log(SpeseBudgetTextBoxId);
@@ -1789,60 +1787,60 @@
     console.log(RESALE_TEXT);
 
     function calculateMargin() {
-    
-        // Seleziona gli elementi usando gli ID corretti
-        const $revenue = $('#' + TBRevenueBudgetId);
-        const $cost = $('#' + SpeseBudgetTextBoxId);
-        const $margin = $('#' + TBMargineId);
+    
+        // Seleziona gli elementi usando gli ID corretti
+        const $revenue = $('#' + TBRevenueBudgetId);
+        const $cost = $('#' + SpeseBudgetTextBoxId);
+        const $margin = $('#' + TBMargineId);
         
         console.log($revenue);
         console.log($cost);
         console.log($margin);
 
-        if ($revenue.length === 0 || $cost.length === 0 || $margin.length === 0) {
-            return; // Esci se i campi non sono stati renderizzati
-        }
-    
-        // Pulizia e conversione dei valori (sostituisci virgola con punto per parseFloat)
-        // Usiamo 0 in caso di NaN (campo vuoto o non numerico)
-        const revenueVal = parseFloat($revenue.val().replace(',', '.')) || 0;
-        const costVal = parseFloat($cost.val().replace(',', '.')) || 0;
-    
-        // Controlla che Ricavi e Costi siano numeri validi e che Ricavi non sia zero
-        if (revenueVal === 0) {
-            $margin.val('0,00'); 
-            return;
-        }
+        if ($revenue.length === 0 || $cost.length === 0 || $margin.length === 0) {
+            return; // Esci se i campi non sono stati renderizzati
+        }
+    
+        // Pulizia e conversione dei valori (sostituisci virgola con punto per parseFloat)
+        // Usiamo 0 in caso di NaN (campo vuoto o non numerico)
+        const revenueVal = parseFloat($revenue.val().replace(',', '.')) || 0;
+        const costVal = parseFloat($cost.val().replace(',', '.')) || 0;
+    
+        // Controlla che Ricavi e Costi siano numeri validi e che Ricavi non sia zero
+        if (revenueVal === 0) {
+            $margin.val('0,00'); 
+            return;
+        }
 
-        // Esegui il calcolo del margine (Formula: (Ricavi - Costi) / Ricavi * 100)
-        const marginRatio = (revenueVal - costVal) / revenueVal;
-    
-        // Formatta il risultato in percentuale con arrotondamento a 2 decimali e virgola
-        let marginPercent = (marginRatio * 100).toFixed(2); 
-    
-        // Scrivi il risultato nel campo Margine, sostituendo il punto decimale con la virgola
-        $margin.val(marginPercent.replace('.', ','));
-    }
+        // Esegui il calcolo del margine (Formula: (Ricavi - Costi) / Ricavi * 100)
+        const marginRatio = (revenueVal - costVal) / revenueVal;
+    
+        // Formatta il risultato in percentuale con arrotondamento a 2 decimali e virgola
+        let marginPercent = (marginRatio * 100).toFixed(2); 
+    
+        // Scrivi il risultato nel campo Margine, sostituendo il punto decimale con la virgola
+        $margin.val(marginPercent.replace('.', ','));
+    }
 
-    // ***************************************************************
-    // V. BINDING CALCOLO MARGINE (Per il tipo 'resale')
-    // ***************************************************************
-    
-    // Recupera la DropDownList (assumendo sia disponibile dallo scope precedente o globale)
-    var ddlTipoProgetto = $('#<%= FVProgetto.FindControl("DDLTipoProgetto").ClientID %>'); 
-    
-    // Collega l'evento 'keyup' e 'change' per calcolare il margine in tempo reale
-    const $revenueField = $('#' + TBRevenueBudgetId);
-    const $costField = $('#' + SpeseBudgetTextBoxId);
+    // ***************************************************************
+    // V. BINDING CALCOLO MARGINE (Per il tipo 'resale')
+    // ***************************************************************
+    
+    // Recupera la DropDownList (assumendo sia disponibile dallo scope precedente o globale)
+    var ddlTipoProgetto = $('#<%= FVProgetto.FindControl("DDLTipoProgetto").ClientID %>'); 
+    
+    // Collega l'evento 'keyup' e 'change' per calcolare il margine in tempo reale
+    const $revenueField = $('#' + TBRevenueBudgetId);
+    const $costField = $('#' + SpeseBudgetTextBoxId);
 
-    // Funzione handler unica per Revenue e Costi
-    const marginCalculatorHandler = function() {
-        // Esegui il calcolo solo se il progetto è di tipo 'Resale'
-        if (ddlTipoProgetto.find('option:selected').text() === RESALE_TEXT) {        
+    // Funzione handler unica per Revenue e Costi
+    const marginCalculatorHandler = function() {
+        // Esegui il calcolo solo se il progetto è di tipo 'Resale'
+        if (ddlTipoProgetto.find('option:selected').text() === RESALE_TEXT) {        
             console.log('marginCalculatorHandler');
-            calculateMargin();
-        }
-    };
+            calculateMargin();
+        }
+    };
 
         // Controlla se i campi esistono prima di legare l'evento
         if ($revenueField.length > 0 && $costField.length > 0) {
