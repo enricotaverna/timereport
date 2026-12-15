@@ -175,13 +175,12 @@
     <div id="mask"></div>
     <!-- Mask to cover the whole screen -->
 
-    <!-- *** DATASOURCE *** -->
+    <!-- *** DATASOURCE ***
+         La DDL del modal mostra sempre e solo progetti ATTIVI e T&M (TipoContratto_id = 1),
+         indipendentemente dal filtro DDLAttivi che agisce sulla tabella principale dei BillRate. -->
     <asp:SqlDataSource runat="server" ID="DSProjects"
         ConnectionString="<%$ ConnectionStrings:MSSql12155ConnectionString %>"
-        SelectCommand="SELECT Projects_id, ProjectCode + ' ' + LEFT(Name,25) as ProjectName FROM [Projects] WHERE Active = @Active ORDER BY ProjectName">
-        <SelectParameters>
-            <asp:ControlParameter ControlID="DDLAttivi" Name="Active" PropertyName="SelectedValue" Type="Boolean" />
-        </SelectParameters>
+        SelectCommand="SELECT Projects_id, ProjectCode + ' ' + LEFT(Name,25) as ProjectName FROM [Projects] WHERE Active = 1 AND TipoContratto_id = 1 ORDER BY ProjectName">
     </asp:SqlDataSource>
 
     <!-- *** JAVASCRIPT *** -->
